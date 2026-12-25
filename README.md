@@ -16,9 +16,12 @@ Simulasi jaringan dengan router 2911, switch 2960, 3 PC, dan 1 server.
 | VLAN 20 | 192.168.20.0/24 | 192.168.20.1 |
 | Ruang B | 192.168.2.0/24 | 192.168.2.1 |
 
-## Masalah yang saya temui
-PC1 mendapat IP .2, bukan .11, karena salah ketik `i dhcp excluded-address`.
-Solusi: ketik ulang perintahnya, hapus binding, lalu renew IP.
+## ACL (keamanan jaringan tamu)
+Tamu (VLAN 20) hanya boleh mengakses DNS di server,
+tetapi tidak boleh mengakses perangkat lain di jaringan 192.168.1.x.
+
+Catatan: ping dari kantor ke tamu juga gagal, karena balasan
+dari tamu ikut terblokir oleh ACL.
 
 ## Hasil uji
 <img width="603" height="255" alt="hasil-ping" src="https://github.com/user-attachments/assets/db2bc501-a264-4808-a218-d084da4e5370" />
